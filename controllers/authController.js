@@ -100,6 +100,14 @@ export const validateUser = async (req, res) => {
 
     const token = authHeader.split(' ')[1];
 
+    // Reject tokens that were logged out
+    if (tokenBlacklist.has(token)) {
+      return res.status(401).json({
+        valid: false,
+        message: 'Token has been logged out'
+      });
+    }
+
     try {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
